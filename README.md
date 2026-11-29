@@ -312,4 +312,7 @@
 
     gui_tracker.py : fps表示追加 (ailia-models-master/image_segmentation/segment-anything-2の下で使います)
     
+#33 ailiaSDK_MPS (MacBook編) 
 
+    前回と同じコードを使用したので、スクリプトのアップロードはありません
+    
