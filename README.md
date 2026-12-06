@@ -315,4 +315,17 @@
 #33 ailiaSDK_MPS (MacBook編) 
 
     前回と同じコードを使用したので、スクリプトのアップロードはありません
+
+#34 emotion2vec_FIWARE連携 (ailia-models-master/audio_processing/emotion2vec/の下に置く)
+
+    emotion2vec_FIWARE.py : メインプログラムです。
+
+    docker-compose.yml : 専用のフォルダーを作って、その中で使ってください。今回はfiwre_demoフォルダーを作っておきます
     
+    EmotionMonitor_subscription設定コマンド ： Dockerを起動したあとに動かしてください。fiware_demoに入れておきます。
+
+    Grafana設定クエリー.txt： 動画の手順通りにcodeに貼り付けてください。fiware_demoに入れておきます。
+
+    Grafana_Alert設定クエリー.txt：動画の手順通りにcodeに貼り付けてください。fiware_demoにいれておきます。
+    
+
