@@ -1,0 +1,5 @@
+SELECT
+  angry
+FROM mtemotion.etemotionmonitor
+ORDER BY time_index DESC
+LIMIT 1

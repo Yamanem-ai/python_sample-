@@ -1,0 +1,50 @@
+
+curl -X POST \
+  http://localhost:1026/v2/subscriptions \
+  -H 'Content-Type: application/json' \
+  -H 'Fiware-Service: emotion' \
+  -H 'Fiware-ServicePath: /' \
+  -d '{
+    "description": "Notify QuantumLeap about EmotionMonitor changes",
+    "subject": {
+      "entities": [
+        {
+          "id": "EmotionMonitor:001",
+          "type": "EmotionMonitor"
+        }
+      ],
+      "condition": {
+        "attrs": [
+          "emotion",
+          "confidence",
+          "angry",
+          "disgusted",
+          "fearful",
+          "happy",
+          "neutral",
+          "other",
+          "sad",
+          "surprised",
+          "unknown"
+        ]
+      }
+    },
+    "notification": {
+      "http": {
+        "url": "http://quantumleap:8668/v2/notify"
+      },
+      "attrs": [
+        "emotion",
+        "confidence",
+        "angry",
+        "disgusted",
+        "fearful",
+        "happy",
+        "neutral",
+        "other",
+        "sad",
+        "surprised",
+        "unknown"
+      ]
+    }
+  }'

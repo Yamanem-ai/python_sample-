@@ -1,0 +1,13 @@
+SELECT
+  time_index AS "time",
+  angry,
+  disgusted,
+  fearful,
+  happy,
+  neutral,
+  other,
+  sad,
+  surprised,
+  unknown
+FROM mtemotion.etemotionmonitor
+ORDER BY time_index
