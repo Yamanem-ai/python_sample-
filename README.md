@@ -328,4 +328,14 @@
 
     Grafana_Alert設定クエリー.txt：動画の手順通りにcodeに貼り付けてください。fiware_demoにいれておきます。
     
+#35 emotion2vec_MQTT連携 (ailia-models-master/audio_processing/emotion2vec/の下に置く)
 
+    emotion2vec_mqtt.py : メインプログラムです。
+
+    docker-compose.yml : 専用の作業フォルダーを作って、その中で使ってください。mqtt_demoに入れておきます。
+    
+    mosquitto.conf ： 作業フォルダーの中にmosquittoフォルダーを作り、その中に置いてください。mqtt_demoに入れておきます。
+
+    functionノード設定.txt： Node-REDのfunctionノード設定コードです。mqtt_demoに入れておきます。
+
+    Grafana_influxdbクエリー.txt：GrafanaのダッシュボードにInfluxDBのデータを表示させるためのクエリーです。mqtt_demoに入れておきます。
