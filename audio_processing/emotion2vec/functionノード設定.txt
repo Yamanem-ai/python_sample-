@@ -1,0 +1,21 @@
+let data = msg.payload;
+
+if (typeof data === "string") {
+    data = JSON.parse(data);
+}
+
+msg.payload = {
+    emotion: String(data.emotion),
+    confidence: Number(data.confidence),
+    angry: Number(data.angry),
+    disgusted: Number(data.disgusted),
+    fearful: Number(data.fearful),
+    happy: Number(data.happy),
+    neutral: Number(data.neutral),
+    other: Number(data.other),
+    sad: Number(data.sad),
+    surprised: Number(data.surprised),
+    unknown: Number(data.unknown)
+};
+
+return msg;

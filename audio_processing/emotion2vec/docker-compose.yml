@@ -1,0 +1,59 @@
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mqtt_mosquitto
+    ports:
+      - "1884:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    restart: unless-stopped
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: mqtt_nodered
+    ports:
+      - "1881:1880"
+    volumes:
+      - nodered_data:/data
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: mqtt_influxdb
+    ports:
+      - "8087:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: mqttdemo123456
+      DOCKER_INFLUXDB_INIT_ORG: mqtt-demo
+      DOCKER_INFLUXDB_INIT_BUCKET: emotion
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: mqtt-demo-token-123456789
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: mqtt_grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 1s
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
+  nodered_data:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:

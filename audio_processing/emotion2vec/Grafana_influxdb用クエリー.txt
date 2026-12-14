@@ -1,0 +1,12 @@
+from(bucket: "emotion")
+  |> range(start: -15m)
+  |> filter(fn: (r) => r._measurement == "emotion")
+  |> filter(fn: (r) =>
+    r._field == "angry" or
+    r._field == "happy" or
+    r._field == "sad" or
+    r._field == "neutral" or
+    r._field == "fearful" or
+    r._field == "surprised" or
+    r._field == "disgusted"
+  )
