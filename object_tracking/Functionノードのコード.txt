@@ -1,0 +1,37 @@
+
+// ReID照合結果
+const result = msg.payload;
+
+// 一致していない場合は出力しない
+if (result.matched !== true) {
+    return null;
+}
+
+// カメラIDと人物IDで管理キーを作成
+const key = `${result.camera_id}:${result.person_id}`;
+
+const now = Date.now();
+const timeoutMs = 5000;
+
+// 前回一致した時刻を取得
+const lastSeen = context.get(key);
+
+// 今回の一致時刻を保存
+context.set(key, now);
+
+// 5秒以内の再一致は出力しない
+if (lastSeen && now - lastSeen < timeoutMs) {
+    return null;
+}
+
+// 新しい一致イベント
+msg.payload = {
+    event: "PERSON_MATCHED",
+    camera_id: result.camera_id,
+    person_id: result.person_id,
+    track_id: result.track_id,
+    similarity: result.similarity,
+    frame: result.frame
+};
+
+return msg;

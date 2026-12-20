@@ -1,0 +1,10 @@
+from(bucket: "reid")
+  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)
+  |> filter(fn: (r) => r._measurement == "reid_match")
+  |> filter(fn: (r) => r._field == "event" or r._field == "person_id")
+  |> pivot(
+      rowKey: ["_time"],
+      columnKey: ["_field"],
+      valueColumn: "_value"
+  )
+  |> keep(columns: ["_time", "event", "person_id"])
