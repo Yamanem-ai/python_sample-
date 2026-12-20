@@ -339,3 +339,17 @@
     functionノード設定.txt： Node-REDのfunctionノード設定コードです。mqtt_demoに入れておきます。
 
     Grafana_influxdbクエリー.txt：GrafanaのダッシュボードにInfluxDBのデータを表示させるためのクエリーです。mqtt_demoに入れておきます。
+
+#36 ReID登録者を見つける_MQTT連携 (ailia-models-master/object_tracking/project/を作る)
+
+    monitor2.py : メインプログラムです。
+
+    resister.py : オフラインツールです。
+    
+    reid_matcher.py ： st_monitor.pyが呼び出して使います。
+
+    st_monitor.py： main2.pyが呼び出して使います。
+
+    Grafana_influxdbクエリー.txt：GrafanaのダッシュボードにInfluxDBのデータを表示させるためのクエリーです。mqtt_demoに入れておきます。
+
+    Functionノード設定用コード : NodeREDのFunctionノード設定コードです。mitt_demoに入れておきます。
