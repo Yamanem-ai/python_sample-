@@ -352,4 +352,16 @@
 
     Grafana_influxdbクエリー.txt：GrafanaのダッシュボードにInfluxDBのデータを表示させるためのクエリーです。mqtt_demoに入れておきます。
 
-    Functionノード設定用コード : NodeREDのFunctionノード設定コードです。mitt_demoに入れておきます。
+    Functionノード設定用コード : NodeREDのFunctionノード設定コードです。mqtt_demoに入れておきます。
+
+#37 ReID登録者だけ録画する_MQTT連携 (ailia-models-master/object_tracking/project/をそのまま使う)
+
+    videostream.py : 映像ファイルを配信します。
+
+    st_monitor01.py： camera01を想定した映像を取り扱います。
+
+    st_monitor02.py: camera02を想定した映像を取り扱います。
+
+    docker_compose.yml: Nginxの設定を追加しました。mqtt_demoのものを差し替えておきます。
+
+    nginx.conf: nginx設定ファイルです。mqtt_demoに入れておきます。動画の通り、nginxフォルダーを作って、中に置いてください。
